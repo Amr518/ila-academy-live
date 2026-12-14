@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta http-equiv="refresh" content="0; url=https://carol-participant-rejected-comic.trycloudflare.com" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>I.L.A Academy — جاري التحويل للمنصة</title>
   <style>
     body{font-family:Cairo,Tahoma,sans-serif;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:20px}
@@ -12,13 +14,25 @@
     p{color:#e5e7eb;font-size:14px;margin:0 0 18px}
     a.btn{display:inline-block;background:#C9A227;color:#111;font-weight:800;text-decoration:none;padding:12px 24px;border-radius:8px}
   </style>
-  <script>window.location.replace("https://carol-participant-rejected-comic.trycloudflare.com");</script>
 </head>
 <body>
   <div class="box">
     <h1>أكاديمية I.L.A Academy</h1>
-    <p>جاري تحويلك تلقائياً إلى المنصة التعليمية...</p>
-    <a class="btn" href="https://carol-participant-rejected-comic.trycloudflare.com">الدخول للمنصة الآن</a>
+    <p>جاري التحقق من أحدث رابط حي وتحويلك تلقائياً...</p>
+    <a id="go" class="btn" href="https://carol-participant-rejected-comic.trycloudflare.com">الدخول للمنصة الآن</a>
   </div>
+  <script>
+    (function() {
+      var fallback = "https://carol-participant-rejected-comic.trycloudflare.com";
+      fetch("live.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var target = (d && d.live_url) ? d.live_url : fallback;
+          document.getElementById("go").href = target;
+          window.location.replace(target);
+        })
+        .catch(function() { window.location.replace(fallback); });
+    })();
+  </script>
 </body>
 </html>

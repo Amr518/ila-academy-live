@@ -2,12 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="refresh" content="0; url=https://carol-participant-rejected-comic.trycloudflare.com/static/docs/sop.html" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>I.L.A Academy — دليل المستخدم المصوّر (SOP)</title>
-  <script>window.location.replace("https://carol-participant-rejected-comic.trycloudflare.com/static/docs/sop.html");</script>
 </head>
 <body style="font-family:Tahoma,sans-serif;background:#111;color:#C9A227;text-align:center;padding:40px">
   <p>جاري تحويلك إلى دليل التشغيل المصوّر...</p>
-  <a style="color:#fff" href="https://carol-participant-rejected-comic.trycloudflare.com/static/docs/sop.html">اضغط هنا للفتح الآن</a>
+  <a id="go" style="color:#fff" href="https://carol-participant-rejected-comic.trycloudflare.com/static/docs/sop.html">اضغط هنا للفتح الآن</a>
+  <script>
+    (function() {
+      var fallback = "https://carol-participant-rejected-comic.trycloudflare.com/static/docs/sop.html";
+      fetch("live.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var target = (d && d.sop_url) ? d.sop_url : fallback;
+          document.getElementById("go").href = target;
+          window.location.replace(target);
+        })
+        .catch(function() { window.location.replace(fallback); });
+    })();
+  </script>
 </body>
 </html>
